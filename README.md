@@ -31,4 +31,6 @@ Python 3.10+ with no additional packages. JSON is read from a file or - stdin; D
 python -m unittest -v
 ```
 
+Fixtures are synthetic. No network calls or order placement; not investment, legal or tax advice.
+
 [MIT License](LICENSE).
