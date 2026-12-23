@@ -1,61 +1,34 @@
-# concentration-risk-audit
+# Concentration Risk Audit
 
-Quantify long-only portfolio concentration by asset and disclosed groups with explicit HHI scale.
+Check whether a portfolio's reported number of positions disguises concentration in a handful of assets or groups. The results include ranked weights, top-N concentration and a Herfindahl-Hirschman Index (HHI).
 
-This zero-dependency Python tool is designed for analysts, data engineers, and developers working with explicit, local finance data. It makes no network calls, does not place orders, and is not investment, legal or tax advice.
-
-## Quick start
-
-Python 3.10+; no package installation required.
+## Example
 
 ```sh
-git clone https://github.com/1samyak/concentration-risk-audit.git
-cd concentration-risk-audit
 python concentration_audit.py example.json
+```
+
+Four [example positions](example.json) have weights 50%, 30%, 10%, 10%. With top_n = 2, the [result](example-output.json) is:
+
+- Top-two weight: 80%.
+- Asset HHI: 0.36, or 3,600 on the 10,000 scale.
+- Effective asset count: about 2.78.
+- With technology at 60%, financials at 30%, cash at 10%, group HHI is 0.46.
+
+## Interpretation
+
+Supply unique asset identifiers, nonnegative comparable market values, an optional group per asset, optional top_n (default 3), and a fractional alert_weight threshold (default 0.25). Positions strictly above the threshold are flagged. Aggregate duplicate economic holdings before analysis and include cash to calculate exposure on total portfolio value.
+
+HHI is the sum of squared fractional weights; effective count is 1/HHI. Missing group labels are reported as an unclassified bucket. Full group HHI is withheld when that bucket holds positive weight rather than pretending missing records form one sector.
+
+HHI does not capture covariance, derivatives, leverage, common factors or future loss probability. This application is an arithmetic portfolio-concentration measure, not an antitrust assessment or trading recommendation. [DOJ HHI definition](https://www.justice.gov/atr/herfindahl-hirschman-index) is a mathematical reference only; its merger thresholds are not used.
+
+## Local workflow
+
+Python 3.10+ with no additional packages. JSON is read from a file or - stdin; Decimal outputs are strings. Invalid input exits 2.
+
+```sh
 python -m unittest -v
 ```
 
-Use `-` to read JSON from stdin. Successful output is JSON; malformed or unsupported input returns exit status 2 and a diagnostic to stderr. Decimal results are represented as strings to avoid float rounding.
-
-## Input and output
-
-```json
-{
-  "holdings": [
-    {
-      "asset": "A",
-      "group": "technology",
-      "value": "50"
-    },
-    {
-      "asset": "B",
-      "group": "financials",
-      "value": "30"
-    },
-    {
-      "asset": "C",
-      "group": "technology",
-      "value": "10"
-    },
-    {
-      "asset": "cash",
-      "group": "cash",
-      "value": "10"
-    }
-  ],
-  "top_n": 2,
-  "alert_weight": ".30"
-}
-```
-
-The included [example output](example-output.json) is generated from this synthetic fixture.
-
-Values must be comparable and nonnegative, and the total positive. Include cash explicitly to compute concentration on total portfolio value. Assets must represent consolidated economic holdings; aggregate separate positions in the same asset first. HHI = sum of squared fractional weights, reported on both 0–1 and 0–10,000 scales; the effective number is 1/HHI. Top-N weights and strict user-defined weight threshold are reported. Group rows include explicit unknown classifications; group HHI is withheld if any positive unclassified weight remains. HHI here is an arithmetic measure, not a risk forecast or regulatory antitrust assessment; it cannot capture correlation, leverage or common factors.
-
-## Reference
-
-[US Department of Justice HHI description](https://www.justice.gov/atr/herfindahl-hirschman-index). This tool uses the mathematical definition on portfolio holdings, not DOJ merger thresholds.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+[MIT License](LICENSE).
