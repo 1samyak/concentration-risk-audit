@@ -1,0 +1,26 @@
+{
+  "holdings": [
+    {
+      "asset": "A",
+      "group": "technology",
+      "value": "50"
+    },
+    {
+      "asset": "B",
+      "group": "financials",
+      "value": "30"
+    },
+    {
+      "asset": "C",
+      "group": "technology",
+      "value": "10"
+    },
+    {
+      "asset": "cash",
+      "group": "cash",
+      "value": "10"
+    }
+  ],
+  "top_n": 2,
+  "alert_weight": ".30"
+}

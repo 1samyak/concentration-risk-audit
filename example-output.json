@@ -1,0 +1,48 @@
+{
+  "alert_weight": "0.30",
+  "asset_hhi_10000": "3600.00",
+  "asset_hhi_fraction": "0.36",
+  "effective_asset_count": "2.777777777777777777777777778",
+  "full_group_hhi_fraction": "0.46",
+  "groups": [
+    {
+      "group": "cash",
+      "weight": "0.1"
+    },
+    {
+      "group": "financials",
+      "weight": "0.3"
+    },
+    {
+      "group": "technology",
+      "weight": "0.6"
+    }
+  ],
+  "holdings": [
+    {
+      "above_alert": true,
+      "asset": "A",
+      "weight": "0.5"
+    },
+    {
+      "above_alert": false,
+      "asset": "B",
+      "weight": "0.3"
+    },
+    {
+      "above_alert": false,
+      "asset": "C",
+      "weight": "0.1"
+    },
+    {
+      "above_alert": false,
+      "asset": "cash",
+      "weight": "0.1"
+    }
+  ],
+  "known_group_hhi_fraction": "0.46",
+  "top_n": 2,
+  "top_n_weight": "0.8",
+  "total_value": "100",
+  "unclassified_weight": "0"
+}
